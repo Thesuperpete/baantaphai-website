@@ -147,7 +147,7 @@
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- FontAwesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -1570,16 +1570,6 @@
     body :is(#story, #matcher, #reviews) h2::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 168 14%27%3E%3Cpath d=%27M0 7h64M104 7h64%27 stroke=%27%23C9A24B%27 stroke-width=%271.2%27/%3E%3Cpath d=%27M60 7l3-3 3 3-3 3zM102 7l3-3 3 3-3 3z%27 fill=%27%23D63A2F%27/%3E%3Cg transform=%27translate(84 7) scale(0.95)%27%3E%3Cellipse cx=%270%27 cy=%27-3.6%27 rx=%272.7%27 ry=%273.9%27 fill=%27%23F9B4C8%27 stroke=%27%23E889A6%27 stroke-width=%27.35%27 transform=%27rotate(0)%27/%3E%3Cellipse cx=%270%27 cy=%27-3.6%27 rx=%272.7%27 ry=%273.9%27 fill=%27%23F9B4C8%27 stroke=%27%23E889A6%27 stroke-width=%27.35%27 transform=%27rotate(72)%27/%3E%3Cellipse cx=%270%27 cy=%27-3.6%27 rx=%272.7%27 ry=%273.9%27 fill=%27%23F9B4C8%27 stroke=%27%23E889A6%27 stroke-width=%27.35%27 transform=%27rotate(144)%27/%3E%3Cellipse cx=%270%27 cy=%27-3.6%27 rx=%272.7%27 ry=%273.9%27 fill=%27%23F9B4C8%27 stroke=%27%23E889A6%27 stroke-width=%27.35%27 transform=%27rotate(216)%27/%3E%3Cellipse cx=%270%27 cy=%27-3.6%27 rx=%272.7%27 ry=%273.9%27 fill=%27%23F9B4C8%27 stroke=%27%23E889A6%27 stroke-width=%27.35%27 transform=%27rotate(288)%27/%3E%3Ccircle r=%271.3%27 fill=%27%23C9A24B%27/%3E%3C/g%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: center !important; }
 
 
-    /* falling sakura petals in the hero */
-    .sakura-fall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
-    .sakura-fall i { position: absolute; top: -28px; left: var(--x); width: var(--s); height: calc(var(--s) * .78); border-radius: 150% 0 150% 0; background: radial-gradient(circle at 30% 30%, #FFE3EC, #F9B4C8 55%, #F08CAB); opacity: .85; filter: drop-shadow(0 1px 2px rgba(0,0,0,.18)); animation: sakuraFall var(--d) linear var(--dl) infinite; will-change: transform; }
-    @keyframes sakuraFall {
-      0%   { transform: translate3d(0, -4vh, 0) rotate(0deg); opacity: 0; }
-      8%   { opacity: .9; }
-      50%  { transform: translate3d(var(--dx), 55vh, 0) rotate(200deg) rotateX(60deg); }
-      100% { transform: translate3d(calc(var(--dx) * -.6), 112vh, 0) rotate(420deg) rotateX(0deg); opacity: .5; }
-    }
-    @media (prefers-reduced-motion: reduce) { .sakura-fall { display: none; } }
 
     /* footer: Ayutthaya prang skyline with a red torii gate */
     #mainFooter::after { content: ""; position: absolute; left: 0; right: 0; top: -63px; height: 64px; pointer-events: none; z-index: 1; background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27640%27 height=%2764%27 viewBox=%270 0 640 64%27%3E%3Cpath fill=%27%230B2545%27 transform=%27translate(70 20) scale(1)%27 d=%27M-16 48V43H-12V39H-9C-9 24-4 14-1.5 8V2L0-4L1.5 2V8C4 14 9 24 9 39H12V43H16V48Z%27/%3E%3Cpath fill=%27%230B2545%27 transform=%27translate(170 16) scale(1)%27 d=%27M-30 48V42H-22V36H-16V30H-11V24H-7V16H-4L0 0L4 16H7V24H11V30H16V36H22V42H30V48Z%27/%3E%3Cpath fill=%27%230B2545%27 transform=%27translate(250 34.24) scale(0.62)%27 d=%27M-30 48V42H-22V36H-16V30H-11V24H-7V16H-4L0 0L4 16H7V24H11V30H16V36H22V42H30V48Z%27/%3E%3Cg transform=%27translate(291.2 13.600000000000001) scale(0.9)%27%3E%3Cpath d=%27M0 8Q32 18 64 8L61 15Q32 24 3 15Z%27 fill=%27%23D63A2F%27/%3E%3Cpath d=%27M3 15Q32 24 61 15V19Q32 28 3 19Z%27 fill=%27%239E241C%27/%3E%3Crect x=%279%27 y=%2726%27 width=%2746%27 height=%275%27 fill=%27%23D63A2F%27/%3E%3Crect x=%2714%27 y=%2718%27 width=%276%27 height=%2738%27 fill=%27%23D63A2F%27/%3E%3Crect x=%2744%27 y=%2718%27 width=%276%27 height=%2738%27 fill=%27%23D63A2F%27/%3E%3Crect x=%2712%27 y=%2752%27 width=%2710%27 height=%274%27 fill=%27%239E241C%27/%3E%3Crect x=%2742%27 y=%2752%27 width=%2710%27 height=%274%27 fill=%27%239E241C%27/%3E%3C/g%3E%3Cpath fill=%27%230B2545%27 transform=%27translate(390 34.24) scale(0.62)%27 d=%27M-30 48V42H-22V36H-16V30H-11V24H-7V16H-4L0 0L4 16H7V24H11V30H16V36H22V42H30V48Z%27/%3E%3Cpath fill=%27%230B2545%27 transform=%27translate(470 16) scale(1)%27 d=%27M-30 48V42H-22V36H-16V30H-11V24H-7V16H-4L0 0L4 16H7V24H11V30H16V36H22V42H30V48Z%27/%3E%3Cpath fill=%27%230B2545%27 transform=%27translate(570 20) scale(1)%27 d=%27M-16 48V43H-12V39H-9C-9 24-4 14-1.5 8V2L0-4L1.5 2V8C4 14 9 24 9 39H12V43H16V48Z%27/%3E%3Crect y=%2762%27 width=%27640%27 height=%272%27 fill=%27%230B2545%27/%3E%3C/svg%3E") repeat-x center bottom / 640px 64px; }
@@ -1995,7 +1985,7 @@
     body.night-mode .fb-fallback p { color: var(--on-dark); }
 
     /* ---------- Motion: loops pause when off screen, filter changes are acknowledged ---------- */
-    .mascot-bob.is-paused, body:not(.in-hero) .sakura-fall i { animation-play-state: paused; }
+    .mascot-bob.is-paused { animation-play-state: paused; }
     /* a changed room list fades up so the change is noticed */
     @keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
     @keyframes cardInFade { from { opacity: 0; } to { opacity: 1; } }
@@ -2101,6 +2091,294 @@
     #mainFooter { letter-spacing: 0.04em; }
     #mainFooter #footerLogoTitle { text-transform: uppercase; letter-spacing: 0.2em; font-weight: 500; font-size: 0.95rem; }
 
+
+    /* =====================================================================
+       ACCESSIBLE WARM LAYER (final override, 2026-11-24)
+       Owner feedback: serif Thai type + navy bands with white text read "old / funeral" and are hard
+       for older guests. So: popular sans Thai fonts (Prompt headings, Sarabun body), warm cream
+       surfaces with dark text, bigger type, no white-on-dark text blocks. Night mode is left alone.
+       ===================================================================== */
+    :root { --serif: 'Prompt', 'Sarabun', sans-serif; --numeric: 'Prompt', 'Sarabun', sans-serif;
+      --paper: #FFFBF4; --muted: #4A4A55; --ink: #2B2722; --cream: #FFF6E3; --cream-edge: #EBDDBD; }
+    html { font-size: 17px; }
+    body { font-family: 'Sarabun', 'Prompt', sans-serif; line-height: 1.7; }
+    button, input, select, textarea { font-family: inherit; }
+    .font-luxury, .font-serif, .rv-qmark { font-family: 'Prompt', 'Sarabun', sans-serif !important; }
+    h1, h2, h3, h4, .font-heading { font-family: 'Prompt', 'Sarabun', sans-serif; }
+    body:not(.night-mode) { background-color: var(--paper); color: var(--ink); }
+    body:not(.night-mode) .bg-zen-bg { background-color: var(--paper) !important; }
+    body:not(.night-mode) .text-zen-muted { color: var(--muted); }
+    .text-xs { font-size: .9rem !important; line-height: 1.55 !important; }
+    [class*="text-[12px]"], [class*="text-[12.5px]"] { font-size: 13.5px !important; }
+    [class*="text-[8px]"], [class*="text-[9px]"], [class*="text-[9.5px]"], [class*="text-[10px]"], [class*="text-[10.5px]"], [class*="text-[11px]"], [class*="text-[11.5px]"] { font-size: 13.5px !important; }
+    [class*="uppercase"][class*="text-[8px]"], [class*="uppercase"][class*="text-[9px]"], [class*="uppercase"][class*="text-[10px]"], [class*="uppercase"][class*="text-[11px]"] { font-size: 13px !important; }
+    .tracking-widest, [class*="tracking-["], .text-zen-torii.uppercase.tracking-widest { letter-spacing: .06em !important; }
+    .text-zen-torii.uppercase.tracking-widest { font-size: 14px !important; font-weight: 700; }
+    body section h2 { font-weight: 600 !important; }
+    body:not(.night-mode) section h2 { color: var(--navy); }
+    p { text-wrap: pretty; }
+    main :is(button, a.inline-flex) { min-height: 46px; }
+    #reviews .rv-dots button:not(#_#_) { min-height: 0; }
+
+    /* ---- top bar + header: light, dark text ---- */
+    body:not(.night-mode) .top-strip { background: #FFE9B8 !important; border-color: #EBD59A !important; }
+    body:not(.night-mode) #topAnnounceBar { background: transparent !important; color: #3B2A00 !important; font-weight: 500; }
+    body:not(.night-mode) #topAnnounceBar * { color: #3B2A00 !important; }
+    body:not(.night-mode) #topAnnounceBar .top-promo { background: #fff !important; background-image: none !important; border: 1px solid #E2B24A !important; box-shadow: none !important; font-weight: 600; }
+    body:not(.night-mode) #topAnnounceBar .top-weather { background: rgba(255,255,255,.65); border-color: #E2B24A; }
+    body:not(.night-mode) #topAnnounceBar .weather-refresh-icon { color: var(--blue-deep) !important; }
+    body:not(.night-mode) #topAnnounceBar .top-promo i { color: var(--blue-deep) !important; }
+    body:not(.night-mode) #topAnnounceBar :is(a, button, span.rounded-full, .rounded-full) { background: #fff !important; }
+    body:not(.night-mode) #siteHeader.nav-top { background: rgba(255, 251, 244, .97) !important; border-color: var(--cream-edge) !important; box-shadow: 0 8px 24px -18px rgba(43, 39, 34, .4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    body:not(.night-mode) #siteHeader.nav-top :is(#navLogoTitle, #navLogoSubtitle, #navLogoIconWrapper, nav > a, nav > div > button, nav > a span, nav > div > button span) { color: var(--ink) !important; }
+    body:not(.night-mode) #siteHeader.nav-top nav > a:hover, body:not(.night-mode) #siteHeader.nav-top nav > div > button:hover { background: rgba(37, 99, 235, .09) !important; }
+    body:not(.night-mode) #siteHeader.nav-top :is(#dayNightBtn, #navPhoneLink, button[onclick="toggleMobileMenu()"]) { background: #fff !important; color: var(--ink) !important; border-color: var(--cream-edge) !important; }
+    body:not(.night-mode) #siteHeader.nav-top :is(#navPhoneLink i, #dayNightBtn i) { color: var(--ink) !important; }
+    body:not(.night-mode) #siteHeader.nav-top nav > a.nav-active { background: rgba(37, 99, 235, .13) !important; color: var(--blue-deep) !important; }
+    #siteHeader #navLogoTitle { font-size: 1.05rem; font-weight: 600; letter-spacing: .01em; }
+
+    /* ---- hero: the resort's video fills the screen, words on top (owner's choice 2026-11-26) ---- */
+    body #siteHeader:not(#_) { margin-bottom: 0; }
+    #hero { min-height: calc(100vh - 128px); min-height: calc(100svh - 128px); background: #1D2A1D !important; }
+    #hero .hero-shade { background: linear-gradient(rgba(0, 0, 0, .42), rgba(0, 0, 0, .55)) !important; }   /* keeps white words readable over bright sky */
+    #heroStage::before, #hero .hero-scroll { display: none !important; }
+    #heroDesc, #heroStack > p:has(#heroBadgeText), #heroChipsContainer { display: none !important; }
+    #heroHeading, #heroHeading *, #heroStack > p:has(#heroTopBadge) { color: #fff !important; text-shadow: 0 2px 4px rgba(0, 0, 0, .75), 0 0 24px rgba(0, 0, 0, .6) !important; }
+    #heroHeading #heroTitle1:not(#_) { font-size: clamp(2.4rem, 7vw, 5rem) !important; }
+    #heroHeading #heroTitleHl:not(#_), #heroHeading #heroTitle2:not(#_) { font-size: clamp(1.25rem, 2.6vw, 1.8rem) !important; font-weight: 600 !important; }
+    #heroStack > p:has(#heroTopBadge) { font-size: 17px !important; font-weight: 600; }
+    #heroVideoToggle { position: absolute; right: 12px; top: 12px; z-index: 11; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(43, 39, 34, .2); background: #FFFBF4; color: #2B2722; font-size: 15px; font-weight: 600; cursor: pointer; }
+    #heroVideoCredit { position: absolute; left: 12px; top: 12px; z-index: 11; margin: 0; padding: 4px 10px; max-width: calc(100% - 190px); border-radius: 8px; background: rgba(255, 251, 244, .9); color: #2B2722; font-size: 13px; font-weight: 500; line-height: 1.4; }
+    #hero .hero-btn-solid { background: var(--blue-deep) !important; color: #fff !important; font-size: 1.05rem; min-height: 58px; box-shadow: 0 12px 24px -12px rgba(29, 78, 216, .7); }
+    #hero .hero-btn-solid:hover { background: #1E40AF !important; }
+    #hero .hero-btn-ghost { background: #fff !important; color: var(--blue-deep) !important; border: 2px solid var(--blue-deep) !important; font-size: 1rem; min-height: 58px; }
+    #hero .hero-btn-ghost:hover { background: #EAF1FB !important; }
+    #heroPetBadge { background: #E8F6E9 !important; color: #14532D !important; border-color: #8BCB93 !important; font-weight: 600; text-shadow: none !important; }
+    #heroPetBadge * { color: #14532D !important; }
+    #hero #heroChipsContainer > span { background: #fff !important; color: var(--ink) !important; border: 1px solid var(--cream-edge) !important; font-size: 14px !important; }
+    #hero #heroChipsContainer > span * { color: inherit !important; }
+    .hero-facts { background: rgba(255, 251, 244, .95); border: 1px solid var(--cream-edge); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .hero-facts, .hero-facts * { color: var(--ink); }
+    .hero-facts .glass { color: var(--ink); }
+    .hero-facts .text-white\/85, .hero-facts .text-white\/80, .hero-facts .text-white\/90 { color: #4A4A55 !important; }
+    #hero .hero-facts .text-\[10px\] { font-size: 13px; letter-spacing: .06em; }
+    .hero-facts > .glass + .glass { border-color: var(--cream-edge) !important; }
+    #hero .hero-fact-icon { background: #DCE8FB !important; }
+    #hero .hero-fact-icon i, #hero .hero-fact-icon span { color: var(--blue-deep) !important; }
+    #heroStartPrice { color: var(--blue-deep); font-size: 2rem; }
+    .hero-facts p, .hero-facts span { font-size: 14px; }
+    .hero-facts #heroFloatLeftTitle, .hero-facts #heroFloatRightTitle { font-size: 1.05rem; font-weight: 600; }
+    #hero #heroTitleText { color: #fff !important; }
+
+    /* ---- the three former navy bands -> warm cream bands with dark text ---- */
+    body:not(.night-mode) :is(#story, #matcher, #reviews) { background: linear-gradient(180deg, #FFF3D9 0%, #FFF9EC 100%) !important; color: var(--ink); border-color: var(--cream-edge) !important; }
+    body:not(.night-mode) :is(#story, #matcher, #reviews)::before { display: none; }
+    body:not(.night-mode) :is(#story, #matcher, #reviews) :is(h2, h3, h4) { color: var(--navy) !important; }
+    body:not(.night-mode) :is(#story, #matcher, #reviews) :is(p, label, .text-zen-muted) { color: #3E3A35 !important; }
+    body:not(.night-mode) :is(#story, #matcher, #reviews) .text-zen-torii.uppercase.tracking-widest { color: #8A4B00 !important; }
+    body:not(.night-mode) #story .story-tagline { color: var(--blue-deep) !important; font-weight: 600; font-size: 1.2rem; }
+    body:not(.night-mode) #story #storyBody p { color: #2B2722 !important; font-size: 1.1rem; line-height: 1.95; }
+    body:not(.night-mode) #story :is(.w-14.h-px, .max-w-md.h-px) { background: var(--cream-edge) !important; }
+    body:not(.night-mode) #matcher #roomFinderContainer { background: #fff !important; border-color: var(--cream-edge) !important; box-shadow: 0 30px 60px -40px rgba(120, 90, 30, .45) !important; }
+    body:not(.night-mode) #matcher .quiz-btn-people, body:not(.night-mode) #matcher .quiz-btn-vibe { background: #fff !important; border-color: #D9C9A3 !important; color: var(--ink); }
+    body:not(.night-mode) #matcher .quiz-btn-people .text-zen-muted, body:not(.night-mode) #matcher .quiz-btn-vibe .text-zen-muted { color: #4A4A55 !important; }
+    body:not(.night-mode) #matcher .quiz-btn-people.border-zen-torii, body:not(.night-mode) #matcher .quiz-btn-vibe.border-zen-torii { background: #E3EDFC !important; border-color: var(--blue-deep) !important; }
+    body:not(.night-mode) #matcher .quiz-btn-people.border-zen-torii::after, body:not(.night-mode) #matcher .quiz-btn-vibe.border-zen-torii::after { background: var(--blue-deep); color: #fff; }
+    body:not(.night-mode) #matcher #roomFinderContainer :is(h3, h4, p, span, label, div):not([class*="bg-"]):not(button *) { color: inherit; }
+
+    /* reviews on cream */
+    body:not(.night-mode) #reviews .rv-card { background: #fff; border-color: var(--cream-edge); box-shadow: 0 30px 60px -40px rgba(120, 90, 30, .5); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    body:not(.night-mode) #reviews .rv-card::before { border-color: #F3EAD3; }
+    body:not(.night-mode) #reviews .rv-quote { color: #2B2722 !important; font-size: 1.15rem; }
+    body:not(.night-mode) #reviews .rv-name { color: var(--navy) !important; }
+    body:not(.night-mode) #reviews .rv-src { color: #4A4A55; }
+    body:not(.night-mode) #reviews .rv-avatar { border-color: var(--cream-edge); }
+    body:not(.night-mode) #reviews .rv-person { border-top-color: var(--cream-edge); }
+    body:not(.night-mode) #reviews .rv-tags span, body:not(.night-mode) .rv-badge { background: #EAF1FB; color: var(--blue-deep); border-color: #CFE0F8; }
+    body:not(.night-mode) .rv-badge i { color: var(--blue-deep); }
+    .rv-qmark { color: var(--blue-light); }
+    body:not(.night-mode) #reviews .rv-link { color: var(--blue-deep); }
+    body:not(.night-mode) #reviews .rv-nav > button { background: #fff; color: var(--navy); border: 1px solid var(--cream-edge); }
+    body:not(.night-mode) #reviews .rv-nav > button:hover { background: #EAF1FB; }
+    body:not(.night-mode) #reviews .rv-dots button { background: #D9C9A3; }
+    body:not(.night-mode) #reviews .rv-dots button.on { background: var(--blue-deep); }
+    body:not(.night-mode) #reviews :is(.rv-more, #rvToggle.rv-more) { color: var(--blue-deep); border-color: var(--blue-deep); }
+    body:not(.night-mode) #reviews :is(.rv-more, #rvToggle.rv-more):hover { background: var(--blue-deep); color: #fff; }
+    body:not(.night-mode) #reviews :is(.bg-white.p-4.rounded-3xl, .bg-white.rounded-3xl.shadow-minimal:not(.review-card)) { background: #fff !important; border-color: var(--cream-edge) !important; }
+    body:not(.night-mode) #reviews .rounded-3xl:not(.review-card) :is(span, a) { color: #2B2722; }
+    body:not(.night-mode) #reviews :is(#reviewsGoogleRating, #reviewsFacebookPercent) { color: var(--navy) !important; }
+    body:not(.night-mode) #reviews .review-filter-btn { background: #fff !important; color: var(--ink) !important; border-color: #D9C9A3 !important; }
+    body:not(.night-mode) #reviews .review-filter-btn.active { background: var(--blue-deep) !important; border-color: var(--blue-deep) !important; color: #fff !important; }
+    body:not(.night-mode) #reviews .rv-cta { background: #fff !important; border-color: var(--cream-edge) !important; box-shadow: 0 20px 40px -30px rgba(120, 90, 30, .4) !important; }
+    body:not(.night-mode) #reviews .rv-cta :is(h3, h4) { color: var(--navy) !important; }
+    body:not(.night-mode) #reviews .rv-cta :is(p, #reviewsDualPlatformTag, #reviewsDualBottomNote) { color: #3E3A35 !important; }
+    body:not(.night-mode) #reviews .rv-cta .rounded-full:not(a) { background: #EAF1FB !important; color: var(--blue-deep) !important; border-color: #CFE0F8 !important; }
+    body:not(.night-mode) #reviews .rv-cta :is(.border-amber-100\/80, [class*="border-t"]) { border-color: var(--cream-edge) !important; }
+    body:not(.night-mode) #reviewsCommitmentsGrid > div { background: #fff !important; border-color: var(--cream-edge) !important; }
+    body:not(.night-mode) #reviewsCommitmentsGrid > div:hover { background: #FFF9EC !important; border-color: #C7D9F6 !important; }
+    body:not(.night-mode) #reviewsCommitmentsGrid i { background: #E3EDFC; color: var(--blue-deep) !important; }
+    body:not(.night-mode) #reviewsCommitmentsGrid p.font-bold { color: var(--navy) !important; font-size: 1rem !important; }
+    body:not(.night-mode) #reviewsCommitmentsGrid p:not(.font-bold) { color: #3E3A35 !important; font-size: 14px !important; }
+    body:not(.night-mode) :is(#story, #matcher, #reviews) :is(a, button, input, select, textarea, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible { outline-color: var(--blue-deep) !important; }
+
+    /* ---- footer: light sand, dark text ---- */
+    body:not(.night-mode) #mainFooter { background: #FBF0DC !important; color: #3A332B !important; border-top: 1px solid var(--cream-edge) !important; font-size: 14px; font-weight: 400; }
+    body:not(.night-mode) #mainFooter :is(p, span, div, a, button):not(.bg-amber-400):not(.bg-amber-400 *) { color: #3A332B !important; }
+    body:not(.night-mode) #mainFooter #footerLogoTitle { color: var(--navy) !important; font-size: 1.1rem; letter-spacing: .06em; }
+    body:not(.night-mode) #mainFooter #footerButtonsContainer a { background: #fff !important; border-color: var(--cream-edge) !important; font-size: 14px; padding: .55rem 1rem; }
+    body:not(.night-mode) #mainFooter #footerButtonsContainer a:hover { background: #EAF1FB !important; }
+    body:not(.night-mode) #mainFooter #footerLogoIconWrapper { background: #fff; }
+    body:not(.night-mode) #footerCopyrightText { color: #5A5248 !important; }
+    body:not(.night-mode) #mainFooter button.hover\:text-amber-400 { color: #5A5248 !important; }
+
+    /* ---- room finder re-skinned for the cream band (white-on-dark removed) ---- */
+    body:not(.night-mode) .rf-step { color: #5A5248; font-size: 14px; }
+    body:not(.night-mode) .rf-step i { border-color: #BFAE87; color: #5A5248; }
+    body:not(.night-mode) .rf-step.on { color: var(--navy); font-weight: 600; }
+    body:not(.night-mode) .rf-step.on i { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
+    body:not(.night-mode) .rf-step.done { color: #3E3A35; }
+    body:not(.night-mode) .rf-step.done i { background: #DCE8FB; border-color: var(--blue-deep); color: var(--blue-deep); }
+    body:not(.night-mode) .rf-bar { background: #D9C9A3; }
+    body:not(.night-mode) .rf-q { color: var(--navy); }
+    body:not(.night-mode) .rf-hint { color: #4A4A55; font-size: 15px; }
+    body:not(.night-mode) .rf-round { border-color: var(--blue-deep); background: #fff; color: var(--blue-deep); }
+    body:not(.night-mode) .rf-round:hover:not(:disabled) { background: #E3EDFC; }
+    body:not(.night-mode) .rf-num { color: var(--navy); }
+    body:not(.night-mode) .rf-num small { color: #4A4A55; font-size: 16px; letter-spacing: .02em; }
+    body:not(.night-mode) .rf-pill { border-color: #BFAE87; background: #fff; color: var(--ink); font-size: 16px; min-height: 44px; }
+    body:not(.night-mode) .rf-pill:hover { border-color: var(--blue-deep); }
+    body:not(.night-mode) .rf-pill.on { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
+    body:not(.night-mode) .rf-go { background: var(--blue-deep); color: #fff; font-size: 1.05rem; box-shadow: 0 12px 24px -14px rgba(29, 78, 216, .7); }
+    body:not(.night-mode) .rf-back { color: #3E3A35; font-size: 15px; }
+    body:not(.night-mode) .rf-vibe { border-color: #D9C9A3; background: #fff; color: var(--ink); }
+    body:not(.night-mode) .rf-vibe:hover { border-color: var(--blue-deep); background: #F1F6FE; }
+    body:not(.night-mode) .rf-vibe b { font-size: 16px; }
+    body:not(.night-mode) .rf-vibe small { color: #4A4A55; font-size: 13.5px; }
+    body:not(.night-mode) .rf-chip { border-color: var(--blue-deep); background: #E3EDFC; color: var(--navy); font-size: 15px; }
+    body:not(.night-mode) .rf-chip:hover { background: #CFE0F8; }
+    body:not(.night-mode) .rf-card { background: #fff; border-color: var(--cream-edge); color: var(--ink); box-shadow: 0 18px 34px -26px rgba(120, 90, 30, .5); }
+    body:not(.night-mode) .rf-card.best { border-color: var(--blue-deep); box-shadow: 0 0 0 2px rgba(29, 78, 216, .35), 0 26px 44px -28px rgba(29, 78, 216, .5); }
+    body:not(.night-mode) .rf-tag { background: rgba(255, 251, 244, .95); border-color: var(--cream-edge); color: var(--navy); font-size: 13px; }
+    body:not(.night-mode) .rf-card.best .rf-tag { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
+    body:not(.night-mode) .rf-body h4 { color: var(--navy) !important; font-size: 1.1rem; }
+    body:not(.night-mode) .rf-cap { background: #F5F0E4; border-color: var(--cream-edge); }
+    body:not(.night-mode) .rf-cap i { background: #DCE8FB; color: var(--blue-deep); }
+    body:not(.night-mode) .rf-cap b { color: var(--ink); font-size: 15.5px; }
+    body:not(.night-mode) .rf-cap small { color: #4A4A55; font-size: 13.5px; }
+    body:not(.night-mode) .rf-price { color: #4A4A55; }
+    body:not(.night-mode) .rf-price b { color: var(--blue-deep); }
+    body:not(.night-mode) .rf-price span { color: #4A4A55; font-size: 14px; }
+    body:not(.night-mode) .rf-per { background: #FFF0CC; border-color: #E2B24A; color: #5B3A00; font-size: 14px; }
+    body:not(.night-mode) .rf-per i { color: #B45309; }
+    body:not(.night-mode) .rf-fine { background: #FFF4D6; border-color: #E2B24A; color: #3B2A00; font-size: 14px; }
+    body:not(.night-mode) .rf-fine-row i { color: #B45309; }
+    body:not(.night-mode) .rf-fine b { color: #5B3A00; }
+    body:not(.night-mode) .rf-fine .rf-fine-2 { border-top-color: #E2B24A; }
+    body:not(.night-mode) .rf-std { background: #E3EDFC; border-color: #9DBBEF; }
+    body:not(.night-mode) .rf-std i { color: var(--blue-deep); }
+    body:not(.night-mode) .rf-std b { color: var(--navy); font-size: 15px; }
+    body:not(.night-mode) .rf-std small { color: #2B2722; font-size: 13.5px; }
+    body:not(.night-mode) .rf-why { color: #2B2722; font-size: 14.5px; }
+    body:not(.night-mode) .rf-why li::before { color: #15803D; }
+    body:not(.night-mode) .rf-open { border-color: var(--blue-deep); color: var(--blue-deep); font-size: 15px; background: #fff; }
+    body:not(.night-mode) .rf-open:hover { background: #E3EDFC; }
+    body:not(.night-mode) .rf-card.best .rf-open { background: var(--blue-deep); color: #fff; }
+    body:not(.night-mode) .rf-note { color: #4A4A55; font-size: 14px; }
+    body:not(.night-mode) .rf-many { color: var(--ink); border-color: #BFAE87; }
+    body:not(.night-mode) #mainFooter #footerTagline { color: #4A4238 !important; font-size: 15px; max-width: 32rem; line-height: 1.7; }
+    #topAnnounceBar, #topAnnounceBar :is(span, a, button) { font-size: 13px !important; }
+    .room-chip { font-size: 13px !important; }
+
+    /* =====================================================================
+       UNSLOP LAYER (2026-11-26): quiet chrome so the real photos are the bright element.
+       One accent (blue; green only for LINE), flat surfaces, hairline borders, no loops,
+       weights up to 600, one signature: a small water line under headings.
+       Method: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0
+       ===================================================================== */
+    :root { --ease: cubic-bezier(.22, 1, .36, 1); --line: rgba(43, 39, 34, .1);
+      --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 10'%3E%3Cpath d='M2 5q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0 8 0' fill='none' stroke='%233B76C4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+    /* ---- spacing: one section rhythm ---- */
+    main section:not(#hero) { padding-top: 56px !important; padding-bottom: 56px !important; }
+    @media (min-width: 768px) { main section:not(#hero) { padding-top: 88px !important; padding-bottom: 88px !important; } }
+
+    /* ---- color: flat surfaces, neutral shadows, no washes or glows ---- */
+    body:not(.night-mode) #rooms, body:not(.night-mode) #story, body:not(.night-mode) #matcher, body:not(.night-mode) #reviews, body:not(.night-mode) #facebook-feed { background: var(--paper) !important; }
+    body:not(.night-mode) :is(#story, #matcher, #reviews, #facebook-feed) { background: #F8F1E3 !important; }
+    #rooms::before, #rooms::after, #story::before, #matcher::before, #reviews::before, #facebook-feed::before, #mainFooter::before { display: none !important; }
+    body section:not(#hero) [class*="blur-3xl"], body section:not(#hero) [class*="blur-2xl"] { display: none !important; }
+    body * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    body :is(.shadow-xs, .shadow-sm, .shadow, .shadow-md, .shadow-minimal) { box-shadow: 0 1px 2px rgba(0, 0, 0, .06) !important; }
+    body :is(.shadow-lg, .shadow-xl, .shadow-2xl) { box-shadow: 0 8px 24px rgba(0, 0, 0, .1) !important; }
+    #rooms .filter-pill.bg-zen-dark, #photoSpotModal .bg-zen-dark, #activityModal .bg-zen-dark, #menuModal .bg-zen-dark { background: var(--blue-deep) !important; box-shadow: none !important; }
+    body .bg-gradient-to-r[class*="from-blue"], body .bg-gradient-to-br[class*="from-blue"] { background-image: none !important; background-color: var(--blue-deep) !important; }
+    #siteHeader :is(#navMessengerBtn, #navLineBtn), #hero .hero-btn-solid, .rf-go { box-shadow: none !important; }
+
+    /* ---- type: weights up to 600, sentence case, no tracking on Thai ---- */
+    body :is(h1, h2, h3, h4, b, strong, .font-bold, .font-semibold, .font-extrabold, .font-black) { font-weight: 600 !important; }
+    body .uppercase { text-transform: none !important; }
+    body :is(.tracking-wide, .tracking-wider, .tracking-widest, [class*="tracking-["]), #siteHeader nav > a, #siteHeader nav > div > button, #siteHeader #navLogoSubtitle, #heroTitle1, #heroHeading #heroTitle1, #heroTitleHl, #heroTitle2, #heroStack > p:has(#heroTopBadge) { letter-spacing: 0 !important; }
+    body section h2:not(#_#_) { font-size: clamp(1.75rem, 3.2vw, 2.5rem) !important; line-height: 1.35 !important; font-weight: 600 !important; text-wrap: balance; }
+    body .italic { font-style: normal !important; }
+    .room-price, .rf-price, #modalPriceBox, .req-est { font-variant-numeric: tabular-nums lining-nums; }
+
+    /* ---- copy: English eyebrow labels and badge words repeat the Thai title below them ---- */
+    #storyKicker, #roomsSubtitleEl, #actSubtitleEl, #attractionsBadge, #findUsKicker, #contactBadgeText, .perk-badge { display: none !important; }
+    div.eyebrow:not(#_#_) { display: none !important; }
+    /* phones: the resort name fits beside the buttons, bottom bar labels stay on one line */
+    @media (max-width: 639px) { #siteHeader #navLogoTitle { font-size: .92rem !important; white-space: nowrap; } .sticky-bottom-bar a { font-size: 14px !important; white-space: nowrap; padding-left: 8px !important; padding-right: 8px !important; } #hero .hero-btn-solid, #hero .hero-btn-ghost { font-size: .95rem !important; padding-left: 12px !important; padding-right: 12px !important; } }
+
+    /* ---- signature: one water line under headings ---- */
+    body section h2::after, body #attractionsTitle::after, body #reviewsHeaderTitle::after, body #findUsTitle::after, body :is(#story, #matcher, #reviews) h2::after, #heroHeading::after {
+      content: "" !important; display: block; width: 96px !important; height: 10px !important; margin: 16px auto 0 !important; background: var(--wave) center / contain no-repeat !important; animation: none !important; }
+    #story .w-14.h-px, #story .max-w-md.h-px { display: none !important; }
+
+    /* ---- details: radius by size, hairlines ---- */
+    body :is(.rounded-2xl, .rounded-3xl, [class*="rounded-[28px]"], [class*="rounded-[32px]"]) { border-radius: 16px; }
+    .room-card, #activitiesGridContainer .act-tile, .rf-card, #matcher #roomFinderContainer, #reviews .rv-card, #reviews .rv-cta, #reviewsCommitmentsGrid > div { border-radius: 16px !important; }
+    #reviews .rv-card::before { display: none; }
+    #hero :is(.hero-btn-solid, .hero-btn-ghost), #siteHeader :is(#navMessengerBtn, #navLineBtn), .rf-go, .rf-open, #roomContainer :is(a, button).rounded-full, #rooms .filter-pill { border-radius: 10px !important; }
+
+    /* room photos: solid labels (readable without blur) and a light price tag with dark figures */
+    .room-chip { background: rgba(255, 251, 244, .95) !important; color: #2B2722 !important; border-color: transparent !important; font-weight: 500; }
+    .room-shade { background: linear-gradient(to top, rgba(0, 0, 0, .35), rgba(0, 0, 0, 0) 45%) !important; }
+    .room-price { text-shadow: none !important; }
+    body:not(.night-mode) #roomContainer :is(.room-price, .room-price-wide) { background: #FFFBF4 !important; border-top: 0 !important; }
+    body:not(.night-mode) #roomContainer .room-price-wide { border: 1px solid var(--line) !important; border-radius: 12px; }
+    body:not(.night-mode) #roomContainer :is(.room-price small, .room-price small:last-child, .room-price-wide span) { color: #4A4A55 !important; letter-spacing: 0; font-size: 13px; }
+    body:not(.night-mode) #roomContainer :is(.room-price b, .room-price-wide span:nth-child(2)) { color: var(--navy) !important; }
+    #roomContainer .room-price b::first-letter, #roomContainer .room-price-wide span:nth-child(2)::first-letter { color: var(--blue-deep); }
+
+    /* activity tiles: photo on top, dark words on white underneath */
+    #activitiesGridContainer .act-tile { display: flex; flex-direction: column; aspect-ratio: auto !important; background: #fff; box-shadow: none; border: 1px solid var(--line); }
+    #activitiesGridContainer .act-tile::after { display: none; }
+    #activitiesGridContainer .act-tile-img { position: static; aspect-ratio: 4 / 3; height: auto; }
+    #activitiesGridContainer .act-tile-body { position: static; padding: 16px; }
+    body:not(.night-mode) #activitiesGridContainer .act-tile h3 { color: var(--navy) !important; }
+    body:not(.night-mode) #activitiesGridContainer .act-tile p { color: #4A4A55 !important; font-size: 15px !important; }
+    body:not(.night-mode) #activitiesGridContainer .act-more { color: var(--blue-deep); font-size: 15px; }
+    body.night-mode #activitiesGridContainer .act-tile { background: var(--night-card); }
+    #activitiesGridContainer .act-free { background: #FFFBF4; color: #14532D; border-bottom-right-radius: 12px; }
+
+    /* ---- motion: nothing loops or zooms; one short ease for feedback ---- */
+    .mascot-bob, #hero .hero-scroll { animation: none !important; }
+    body .transition-all { transition-property: color, background-color, border-color, opacity, transform !important; transition-duration: .16s !important; transition-timing-function: var(--ease) !important; }
+    body [class*="hover:scale"]:hover, body [class*="hover:-translate"]:hover, .room-card:hover .room-media img, #activitiesGridContainer .act-tile:hover, #activitiesGridContainer .act-tile:hover .act-tile-img, .shadow-minimal-hover:hover, .rf-vibe:hover, #rooms .filter-pill:hover, #reviewsCommitmentsGrid > div:hover { transform: none !important; }
+    body [class*="group-hover:scale"] { transform: none !important; }
+    body :is(button, a):active { scale: .98; }
+    /* room popup price: light card, dark figures */
+    body:not(.night-mode) #modalPriceBox:not(#_#_) { background: #F8F1E3 !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
+    body:not(.night-mode) #modalPriceBox:not(#_#_) .uppercase { color: #4A4A55 !important; font-weight: 500; font-size: 14px !important; }
+    body:not(.night-mode) #modalPriceBox #modalPrice:not(#_#_) { color: var(--blue-deep) !important; }
+    body:not(.night-mode) #modalPriceBox #modalUnit:not(#_#_) { color: #2B2722 !important; }
+    body:not(.night-mode) #modalPriceBox:not(#_#_) .bg-white { background: #fff !important; border-color: var(--line) !important; }
+    body:not(.night-mode) #modalPriceBox .bg-white :is(span, i):not(#_#_) { color: #2B2722 !important; }
+    @media (max-width: 639px) { body #siteHeader #navLogoTitle:not(#_#_) { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; font-size: .88rem !important; } }
+    #photoSpotsGrid :is(.spot-time, .spot-expand):not(#_#_) { background: #FFFBF4; color: #2B2722; text-shadow: none; border-radius: 8px; }
+    #photoSpotsGrid .spot-time:not(#_#_) { padding: 4px 10px; font-size: 14px; }
+    body:not(.night-mode) #reviews #reviewsDualGoogleBtn:not(#_#_) { background: #fff; border: 1px solid rgba(43, 39, 34, .25); box-shadow: none; }
+    body:not(.night-mode) #reviews #reviewsDualGoogleBtn:not(#_#_) :is(span, i) { color: #2B2722; }
+    @media (min-width: 640px) and (max-width: 1100px) { body #siteHeader #navLogoSubtitle:not(#_#_) { display: none; } body #siteHeader #navLogoTitle:not(#_#_) { white-space: normal; overflow: visible; line-height: 1.2; font-size: .9rem !important; } }
   </style>
   <!-- Anti-Flicker Zero-FOUC Hydration Shield -->
   <style id="anti-flicker-style">
@@ -2857,7 +3135,7 @@
       
       <!-- Section Header -->
       <div id="diningHeaderContainer" class="text-center max-w-2xl mx-auto space-y-2 mb-10 sm:mb-14 relative">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase border border-amber-200">
+        <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase border border-amber-200">
           <i class="fa-solid fa-mug-saucer text-amber-600"></i>
           <span>Culinary & Riverside Café</span>
         </div>
@@ -2927,7 +3205,7 @@
       
       <!-- Section Header Container -->
       <div id="photoSpotsHeaderContainer" class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2 relative">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase border border-rose-200">
+        <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase border border-rose-200">
           <i class="fa-solid fa-camera text-rose-600"></i>
           <span id="psHeaderBadge">Signature Photo Spots</span>
         </div>
@@ -2954,7 +3232,7 @@
       <!-- Reviews Header & Overall Trust Rating Badge -->
       <div class="flex flex-col items-center text-center mb-8 sm:mb-12 gap-6">
         <div class="space-y-2 max-w-xl relative mx-auto">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase border border-amber-200">
+          <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase border border-amber-200">
             <i class="fa-solid fa-star text-amber-500"></i>
             <span id="reviewsHeaderBadge">Verified Guest Experiences</span>
           </div>
@@ -3468,6 +3746,71 @@
           </div>
         </div>
 
+        <!-- Review: ผุสดี บัวเทศ -->
+        <div class="review-card bg-white p-5 sm:p-6 rounded-3xl border border-zen-cardborder shadow-minimal flex flex-col justify-between space-y-4" data-type="cafe">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-sky-100 text-sky-800 font-bold flex items-center justify-center text-sm">ผุ</div>
+              <div>
+                <h3 class="font-bold text-xs sm:text-sm text-zen-dark">ผุสดี บัวเทศ</h3>
+                <span class="text-[10px] text-zen-muted font-light">Google Maps Review</span>
+              </div>
+            </div>
+            <div class="flex items-center text-amber-400 text-xs gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="text-xs text-stone-700 font-light leading-relaxed">"ที่พัก บรรยากาศดี"</p>
+          </div>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2 flex-wrap text-[10px] text-stone-600">
+            <div class="flex flex-wrap gap-1.5">
+            </div>
+            <a href="https://www.google.com/maps/place/Ta+Phai+Country+House+Resort+%26+Restaurant+%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%9C%E0%B8%B2%E0%B8%A2/@14.5254055,22.6745089,3z/data=!4m15!1m3!11m2!2sfvCh34A6yu-arkFKSLatu3YK6l20xQ!3e1!3m10!1s0x311df15adefc75fb:0xe8712cc588511d8e!5m2!4m1!1i2!8m2!3d14.5254055!4d100.7213839!9m1!1b1!16s%2Fg%2F11lqlzj55l?entry=ttu" target="_blank" rel="noopener noreferrer" class="text-[10px] text-blue-600 hover:text-blue-800 font-medium ml-auto">ดูบน Google Maps</a>
+          </div>
+        </div>
+
+        <!-- Review: Billion Dog kennel The Corgi -->
+        <div class="review-card bg-white p-5 sm:p-6 rounded-3xl border border-zen-cardborder shadow-minimal flex flex-col justify-between space-y-4" data-type="cafe">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center text-sm">BD</div>
+              <div>
+                <h3 class="font-bold text-xs sm:text-sm text-zen-dark">Billion Dog kennel The Corgi</h3>
+                <span class="text-[10px] text-zen-muted font-light">Google Maps Review</span>
+              </div>
+            </div>
+            <div class="flex items-center text-amber-400 text-xs gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="text-xs text-stone-700 font-light leading-relaxed">"ดีมากกกก คนดูแลรีสอร์ท ก็น่ารักเป็นกันเองค่ะ มีกิจกรรมให้ทำด้วยค่ะ ปั่นจักรยาน เช้าๆ เย็นๆ จะวิ่งออกกำลังกายก็ได้ค่ะ บรรยากาศดีมาก ร่มรื่นย์ สะอาด สะอ้านมาก"</p>
+          </div>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2 flex-wrap text-[10px] text-stone-600">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-lg bg-stone-100">ปั่นจักรยาน</span>
+              <span class="px-2 py-0.5 rounded-lg bg-stone-100">สะอาดมาก</span>
+            </div>
+            <a href="https://www.google.com/maps/place/Ta+Phai+Country+House+Resort+%26+Restaurant+%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%9C%E0%B8%B2%E0%B8%A2/@14.5254055,22.6745089,3z/data=!4m15!1m3!11m2!2sfvCh34A6yu-arkFKSLatu3YK6l20xQ!3e1!3m10!1s0x311df15adefc75fb:0xe8712cc588511d8e!5m2!4m1!1i2!8m2!3d14.5254055!4d100.7213839!9m1!1b1!16s%2Fg%2F11lqlzj55l?entry=ttu" target="_blank" rel="noopener noreferrer" class="text-[10px] text-blue-600 hover:text-blue-800 font-medium ml-auto">ดูบน Google Maps</a>
+          </div>
+        </div>
+
+        <!-- Review: ch th -->
+        <div class="review-card bg-white p-5 sm:p-6 rounded-3xl border border-zen-cardborder shadow-minimal flex flex-col justify-between space-y-4" data-type="family pet">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-800 font-bold flex items-center justify-center text-sm">CH</div>
+              <div>
+                <h3 class="font-bold text-xs sm:text-sm text-zen-dark">ch th</h3>
+                <span class="text-[10px] text-zen-muted font-light">Google Maps Review</span>
+              </div>
+            </div>
+            <div class="flex items-center text-amber-400 text-xs gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="text-xs text-stone-700 font-light leading-relaxed">"ไปเมื่อ 26 กค ที่ผ่านมา ที่พัก pet friendly บรรยากาศดีมาก เป็นห้อง family ห้องกว้าง อยุ่ริมบึงเลย มีที่นั่งชิลริมบึง มีกิจกรรมปั่นจักรยานรอบบึง วิ่งตอนเช้าสดชื่นมาก มีที่จอดรถประจำห้องเลย"</p>
+          </div>
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2 flex-wrap text-[10px] text-stone-600">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-lg bg-stone-100">สัตว์เลี้ยงพักได้</span>
+              <span class="px-2 py-0.5 rounded-lg bg-stone-100">ริมบึง</span>
+              <span class="px-2 py-0.5 rounded-lg bg-stone-100">จอดรถประจำห้อง</span>
+            </div>
+            <a href="https://www.google.com/maps/place/Ta+Phai+Country+House+Resort+%26+Restaurant+%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%9C%E0%B8%B2%E0%B8%A2/@14.5254055,22.6745089,3z/data=!4m15!1m3!11m2!2sfvCh34A6yu-arkFKSLatu3YK6l20xQ!3e1!3m10!1s0x311df15adefc75fb:0xe8712cc588511d8e!5m2!4m1!1i2!8m2!3d14.5254055!4d100.7213839!9m1!1b1!16s%2Fg%2F11lqlzj55l?entry=ttu" target="_blank" rel="noopener noreferrer" class="text-[10px] text-blue-600 hover:text-blue-800 font-medium ml-auto">ดูบน Google Maps</a>
+          </div>
+        </div>
+
         <!-- Read More Reviews CTA Card (Fills remaining columns) -->
         <div class="review-card lg:col-span-2 bg-gradient-to-br from-stone-50 via-white to-amber-50/60 p-6 sm:p-7 rounded-3xl border-2 border-dashed border-amber-200 shadow-minimal flex flex-col justify-between space-y-4 relative group" data-type="all family couple group cafe pet">
           <!-- In-place admin trigger for Dual Card -->
@@ -3561,7 +3904,7 @@
       
       <!-- Section Header -->
       <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-2.5 relative">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 text-blue-900 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase border border-blue-200/80 shadow-2xs">
+        <div class="eyebrow inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 text-blue-900 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase border border-blue-200/80 shadow-2xs">
           <i id="fbSectionBadgeIcon" class="fa-brands fa-facebook text-[#1465D8]"></i>
           <span id="fbSectionBadge">Official Facebook Community • @Baantaphai</span>
         </div>
@@ -3927,7 +4270,7 @@
       
       <!-- Section Header -->
       <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12 space-y-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase border border-purple-200">
+        <div class="eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-purple-800 text-[10px] sm:text-[11px] font-medium tracking-widest uppercase border border-purple-200">
           <i class="fa-solid fa-circle-question text-purple-600"></i>
           <span id="faqHeaderBadge">Frequently Asked Questions</span>
         </div>
@@ -9848,6 +10191,7 @@
   <script src="app.js"></script>
 
   <script src="site-fx.js"></script>
+  <script src="deemoji.js"></script>
 </body>
 </html>
 <!-- GOAL_COMPLETE -->

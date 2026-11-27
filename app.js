@@ -1611,7 +1611,7 @@
     const DEFAULT_TYPOGRAPHY = {
       heading: 'prompt',
       cardTitle: 'prompt',
-      body: 'prompt'
+      body: 'sarabun'
     };
 
     let SITE_TYPOGRAPHY = (() => {
@@ -1771,7 +1771,7 @@
         grid0.insertAdjacentElement('afterend', ctaCard);
       }
       document.querySelectorAll('#reviewGrid .review-card').forEach(c => {
-        const h4 = c.querySelector('h4');
+        const h4 = c.querySelector('h3, h4');   // reviewer name
         const av = c.querySelector('.rounded-full');
         const toneMatch = av ? /bg-([a-z]+)-100/.exec(av.className) : null;
         const link = c.querySelector('a[href]');
@@ -1784,7 +1784,7 @@
           source: h4 && h4.nextElementSibling ? h4.nextElementSibling.textContent.trim() : 'Google Maps Review',
           stars: Math.max(1, Math.min(5, c.querySelectorAll('.text-amber-400 .fa-star').length || 5)),
           text: p ? p.textContent.trim() : '',
-          tags: Array.from(c.querySelectorAll('.flex-wrap span')).map(t => t.textContent.trim()).filter(Boolean),
+          tags: Array.from(c.querySelectorAll('.flex-wrap > span')).map(t => t.textContent.trim()).filter(Boolean),
           link: link ? link.href : '',
           types: (c.getAttribute('data-type') || '').split(' ').filter(Boolean)
         });
@@ -7409,7 +7409,7 @@
           </div>
           <div class="text-left leading-snug">
             <div class="flex items-center gap-1.5">
-              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${palette.badgeBg} ${palette.badgeText} uppercase">${perk.badge}</span>
+              <span class="perk-badge text-[9px] font-bold px-1.5 py-0.5 rounded ${palette.badgeBg} ${palette.badgeText} uppercase">${perk.badge}</span>
               <p class="${titleClass} text-zen-dark">${perk.title}</p>
             </div>
             <p class="${descClass} text-zen-muted mt-1 font-light">${perk.desc}</p>

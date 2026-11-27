@@ -46,7 +46,8 @@
       var wrap = document.getElementById('heroVideoWrap');
       var main = document.getElementById('heroMainImage');
       if (!hero || !wrap) return;
-      var current = '', io = null, frame = null;
+      var current = '', io = null, frame = null, toggle = null, credit = null;
+      var CLIP = '/photos/video/hero.mp4';   // the resort's own clip; a saved value that is not a link (e.g. "off") shows the photo
 
       function parse(u) {
         u = (u || '').trim();
@@ -67,11 +68,13 @@
       function clear() {
         if (io) { io.disconnect(); io = null; }
         wrap.innerHTML = ''; wrap.classList.add('hidden'); wrap.classList.remove('ready'); frame = null;
+        if (toggle) { toggle.remove(); toggle = null; }
+        if (credit) { credit.remove(); credit = null; }
       }
       function ready() { requestAnimationFrame(function () { wrap.classList.add('ready'); }); setTimeout(function () { wrap.classList.add('ready'); }, 400); }
 
       function apply() {
-        var url = (typeof SITE_HERO !== 'undefined' && SITE_HERO && SITE_HERO.heroVideo) || '';
+        var url = (typeof SITE_HERO !== 'undefined' && SITE_HERO && SITE_HERO.heroVideo) || CLIP;
         var conn = navigator.connection || {};
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var key = (reduce || conn.saveData) ? '' : url;      // respect reduced-motion / data-saver: keep the picture
@@ -85,19 +88,32 @@
           el.className = 'hero-video-el'; el.muted = true; el.defaultMuted = true; el.loop = true; el.autoplay = true; el.playsInline = true;
           el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.setAttribute('aria-hidden', 'true'); el.preload = 'auto';
           if (main && main.currentSrc) el.poster = main.currentSrc;
-          function tryPlay() { if (!el.isConnected) return; var q = el.play(); if (q && q.catch) q.catch(function () { /* autoplay blocked: the picture stays */ }); }
+          var stopped = false;   // the visitor pressed pause: nothing may restart it
+          function tryPlay() { if (!el.isConnected || stopped) return; var q = el.play(); if (q && q.catch) q.catch(function () { /* autoplay blocked: the picture stays */ }); }
           el.addEventListener('playing', ready, { once: true });
           el.addEventListener('error', function () { clear(); current = ''; });
           el.addEventListener('loadeddata', tryPlay);
           el.addEventListener('canplay', tryPlay);
           document.addEventListener('visibilitychange', function () { if (!document.hidden) tryPlay(); });
           ['touchstart', 'pointerdown', 'scroll'].forEach(function (ev) { window.addEventListener(ev, function () { if (el.paused) tryPlay(); }, { once: true, passive: true }); });
+          if (v.src === CLIP) el.defaultPlaybackRate = el.playbackRate = 0.75;   // owner's choice: a calmer pace
           el.src = v.src;
           wrap.appendChild(el);
+          // moving pictures need a way to stop them
+          var btn = toggle = document.createElement('button');
+          btn.type = 'button'; btn.id = 'heroVideoToggle';
+          function label() { btn.innerHTML = el.paused ? '<i class="fa-solid fa-play" aria-hidden="true"></i><span>เล่นวิดีโอ</span>' : '<i class="fa-solid fa-pause" aria-hidden="true"></i><span>หยุดวิดีโอ</span>'; }
+          btn.addEventListener('click', function () { stopped = !el.paused; if (stopped) el.pause(); else tryPlay(); });
+          el.addEventListener('play', label); el.addEventListener('pause', label);
+          label(); hero.appendChild(btn);
+          if (v.src === CLIP) {
+            credit = document.createElement('p'); credit.id = 'heroVideoCredit'; credit.textContent = 'ถ่ายทำโดย Somewhere Together · พฤษภาคม 2564';
+            hero.appendChild(credit);
+          }
           tryPlay();
           // pause when the hero is off screen or the tab is hidden (saves battery/data)
           if ('IntersectionObserver' in window) {
-            io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { var q = el.play(); if (q && q.catch) q.catch(function () {}); } else el.pause(); }); }, { threshold: 0.05 });
+            io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) tryPlay(); else el.pause(); }); }, { threshold: 0.05 });
             io.observe(hero);
           }
         } else {
@@ -272,31 +288,6 @@
 
 
 
-    // ===== Ayutthaya x Japan: falling sakura petals in the hero =====
-    (function () {
-      function petals() {
-        var hero = document.getElementById('hero');
-        if (!hero || hero.querySelector('.sakura-fall')) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var box = document.createElement('div');
-        box.className = 'sakura-fall';
-        box.setAttribute('aria-hidden', 'true');
-        var small = window.innerWidth < 640, count = small ? 9 : 16;
-        for (var i = 0; i < count; i++) {
-          var p = document.createElement('i');
-          var r = function (a, b) { return a + Math.random() * (b - a); };
-          p.style.setProperty('--x', r(0, 98).toFixed(1) + '%');
-          p.style.setProperty('--s', r(9, 18).toFixed(0) + 'px');
-          p.style.setProperty('--d', r(11, 20).toFixed(1) + 's');
-          p.style.setProperty('--dl', (-r(0, 18)).toFixed(1) + 's');
-          p.style.setProperty('--dx', r(-120, 160).toFixed(0) + 'px');
-          box.appendChild(p);
-        }
-        var shade = hero.querySelector('.hero-shade');
-        if (shade && shade.nextSibling) hero.insertBefore(box, shade.nextSibling); else hero.appendChild(box);
-      }
-      try { petals(); } catch (e) { console.warn('[sakura petals]', e); }
-    })();
 
 
     // ===== Accessibility layer: keyboard-operable cards, dialog semantics + focus management, live announcements =====
@@ -415,7 +406,7 @@
 // ===== Photos: normalise addresses (Google Drive / Dropbox share links, http), retry once, never show a broken-image icon =====
 // Stock photos are not this resort: until a real photo is set, a plain branded placeholder is shown instead.
 (function () {
-  var PH = 'data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20800%20600%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2312306B%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230B2545%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27800%27%20height%3D%27600%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Crect%20x%3D%2724%27%20y%3D%2724%27%20width%3D%27752%27%20height%3D%27552%27%20rx%3D%2718%27%20fill%3D%27none%27%20stroke%3D%27%23C9A24B%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%272%27%2F%3E%3Cg%20transform%3D%27translate%28336%2096%29%20scale%282%29%27%3E%3Cpath%20d%3D%27M0%208Q32%2018%2064%208L61%2015Q32%2024%203%2015Z%27%20fill%3D%27%23D63A2F%27%2F%3E%3Cpath%20d%3D%27M3%2015Q32%2024%2061%2015V19Q32%2028%203%2019Z%27%20fill%3D%27%239E241C%27%2F%3E%3Crect%20x%3D%279%27%20y%3D%2726%27%20width%3D%2746%27%20height%3D%275%27%20fill%3D%27%23D63A2F%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2718%27%20width%3D%276%27%20height%3D%2742%27%20fill%3D%27%23D63A2F%27%2F%3E%3Crect%20x%3D%2744%27%20y%3D%2718%27%20width%3D%276%27%20height%3D%2742%27%20fill%3D%27%23D63A2F%27%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%27400%27%20y%3D%27300%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%20font-size%3D%2736%27%20font-weight%3D%27600%27%20font-family%3D%27Prompt%2CThonburi%2CSarabun%2Csans-serif%27%3E%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B8%81%E0%B8%B3%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B2%3C%2Ftext%3E%3Ctext%20x%3D%27400%27%20y%3D%27346%27%20text-anchor%3D%27middle%27%20fill%3D%27%23C9A24B%27%20font-size%3D%2720%27%20letter-spacing%3D%276%27%20font-family%3D%27Prompt%2CHelvetica%2CArial%2Csans-serif%27%3EBAAN%20TA%20PHAI%3C%2Ftext%3E%3C%2Fsvg%3E';
+  var PH = 'data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20800%20600%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23F6EFE0%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23EDE3CD%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27800%27%20height%3D%27600%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Crect%20x%3D%2724%27%20y%3D%2724%27%20width%3D%27752%27%20height%3D%27552%27%20rx%3D%2718%27%20fill%3D%27none%27%20stroke%3D%27%23C9A24B%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%272%27%2F%3E%3Cg%20transform%3D%27translate%28336%2096%29%20scale%282%29%27%3E%3Cpath%20d%3D%27M0%208Q32%2018%2064%208L61%2015Q32%2024%203%2015Z%27%20fill%3D%27%23D63A2F%27%2F%3E%3Cpath%20d%3D%27M3%2015Q32%2024%2061%2015V19Q32%2028%203%2019Z%27%20fill%3D%27%239E241C%27%2F%3E%3Crect%20x%3D%279%27%20y%3D%2726%27%20width%3D%2746%27%20height%3D%275%27%20fill%3D%27%23D63A2F%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2718%27%20width%3D%276%27%20height%3D%2742%27%20fill%3D%27%23D63A2F%27%2F%3E%3Crect%20x%3D%2744%27%20y%3D%2718%27%20width%3D%276%27%20height%3D%2742%27%20fill%3D%27%23D63A2F%27%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%27400%27%20y%3D%27300%27%20text-anchor%3D%27middle%27%20fill%3D%27%230B2545%27%20font-size%3D%2736%27%20font-weight%3D%27600%27%20font-family%3D%27Prompt%2CThonburi%2CSarabun%2Csans-serif%27%3E%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B8%81%E0%B8%B3%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B2%3C%2Ftext%3E%3Ctext%20x%3D%27400%27%20y%3D%27346%27%20text-anchor%3D%27middle%27%20fill%3D%27%237A4B00%27%20font-size%3D%2720%27%20letter-spacing%3D%276%27%20font-family%3D%27Prompt%2CHelvetica%2CArial%2Csans-serif%27%3EBAAN%20TA%20PHAI%3C%2Ftext%3E%3C%2Fsvg%3E';
   if (window.SITE_LANG === 'en') PH = PH.replace(encodeURIComponent('รูปจริงกำลังมา'), encodeURIComponent('Real photo coming soon'));
   function stock(src) { return /images\.unsplash\.com/i.test(src || ''); }
   function normalize(src) {
